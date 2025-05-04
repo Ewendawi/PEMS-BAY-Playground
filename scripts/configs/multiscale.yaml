@@ -1,0 +1,11 @@
+# configs/multiscale.yaml
+model: multiscale
+t_in: 8
+t_out: 1
+hidden_dim: 64
+batch_size: 32
+lr: 0.001
+epochs: 60
+checkpoint_dir: checkpoints
+h5_path: processed/pems-bay_ffill_15min.h5  # The relative path to the h5 data file
+time_step: 15

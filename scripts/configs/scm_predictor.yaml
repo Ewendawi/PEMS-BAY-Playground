@@ -1,0 +1,19 @@
+# configs/scm_predictor.yaml
+
+data_path: data
+world_model_ckpt: results/latent_scm_world_model_e39_l2.0878.pt #<latent_scm_world_model.pt>
+h5_path: processed/pems-bay_ffill_15min.h5  # The relative path to the h5 data file
+time_step: 15
+t_in: 8
+t_out: 1
+batch_size: 32
+num_workers: 0
+latent_dim: 16
+hidden_dim: 256
+num_env: 4
+damping: 0.1
+pred_hidden: 128
+epochs: 60
+lr: 0.001
+save_dir: results
+feature_type: z_t1 # choices: z_t1 / z_inv, which latent feature to use as input

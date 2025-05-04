@@ -1,0 +1,41 @@
+# config/scm.yaml
+
+
+# class TrainSCMConfig:
+#     model_kwargs: Dict[str, Any] = field(default_factory=dict)
+#     optimizer_kwargs: Dict[str, Any] = field(default_factory=dict)
+
+latent_dim: 16
+hidden_dim: 256
+t_in: 8
+num_env: 4
+damping: 0.1
+loss_weights:
+  lambda_rec: 1.0
+  lambda_pred: 1.0
+  lambda_dag: 0.0001
+  lambda_env_pos: 1.0
+  lambda_env_neg: 1.0
+  lambda_corr_inv: 1.0
+
+epochs: 60
+batch_size: 32
+learning_rate: 0.0001
+grad_clip: 5.0
+clamp_range: [-0.1, 0.1]
+checkpoint_dir: checkpoints
+data_path: data
+save_name: latent_scm_world_model
+h5_path: processed/pems-bay_ffill_15min.h5  # The relative path to the h5 data file
+time_step: 15
+
+
+# Evaluation settings
+eval_settings:
+  data_path: data
+  ckpt_path: results/latent_scm_world_model_e39_l2.0878.pt #<your_trained_scm_model.pt>
+  t_in: 12
+  n_samples: 2000
+  plot_adjacency_threshold: 0.02
+  rollout_horizon: 96  # future horizon H for rollouts
+  rollout_num: 32  # number of rollout trajectories to generate

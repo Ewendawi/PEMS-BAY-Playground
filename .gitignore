@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+dist/
+build/
+.eggs/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Data
+data/raw/*
+raw
+
+# Logs and Models
+checkpoints/
+logs/
+*.log
+*.zip

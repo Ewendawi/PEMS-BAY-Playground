@@ -1,0 +1,25 @@
+# configs/structured_vae.yaml
+
+model: structured_vae
+latent_dim_d: 16
+latent_dim_s: 4
+latent_dim_n: 16
+hidden_dim: 256
+enc_type: both # encoder type: adj / gnn / both
+t_in: 8
+t_out: 1
+
+data_path: data
+batch_size: 32
+lr: 0.0001
+epochs: 60
+checkpoint_dir: checkpoints
+h5_path: processed/pems-bay_ffill_15min.h5  # The relative path to the h5 data file
+time_step: 15
+
+
+# <your_trained_structured_vae_model.pt>
+eval_weight_adj: results/structured_causal_vae_adj_e60_l0.0313_mae2.3990.pt
+eval_weight_gnn: results/structured_causal_vae_gnn_e60_l0.0320_mae2.4506.pt
+eval_tsne: False
+eval_data_split: test # eval dataset: train / val / test

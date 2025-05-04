@@ -1,0 +1,34 @@
+# configs/eval.yaml
+
+data_path: data
+h5_path: processed/pems-bay_ffill_15min.h5  # The relative path to the h5 data file
+time_step: 15
+batch_size: 32
+t_in: 8 # input time steps
+t_out: 1 # output time steps
+split: test # dataset split to evaluate: train / val / test
+robust_missing_rates: [0.0, 0.1, 0.2, 0.4, 0.6] # missing rates for robustness evaluation
+results_dir: results # directory to save evaluation results
+
+baseline_config: scripts/configs/baseline.yaml
+mstgnn_config: scripts/configs/multiscale.yaml
+causal_adj_config: scripts/configs/causalvae.yaml
+causal_gnn_config: scripts/configs/causalvae.yaml
+structured_adj_config: scripts/configs/structured_vae.yaml
+structured_gnn_config: scripts/configs/structured_vae.yaml
+scm_config: scripts/configs/scm.yaml
+predictor_config: scripts/configs/scm_predictor.yaml
+latent_predictor_config: scripts/configs/scm_predictor.yaml
+
+
+cpkt_dir: results # directory for all model checkpoints, if empty, use individual paths below
+
+baseline_ckpt: # <your_trained_baseline_model.pt>
+mstgnn_ckpt: # <your_trained_multiscale_model.pt>
+causal_adj_ckpt: # <your_trained_causal_vae_adj_model.pt>
+causal_gnn_ckpt: # <your_trained_causal_vae_gnn_model.pt>
+structured_adj_ckpt: # <your_trained_structured_vae_adj_model.pt>
+structured_gnn_ckpt: # <your_trained_structured_vae_gnn_model.pt>
+predictor_ckpt: # <your_trained_scm_predictor_model.pt>
+latent_predictor_ckpt: # <your_trained_latent_sequence_predictor_model.pt>
+world_model_ckpt: # <your_trained_scm_model.pt>
